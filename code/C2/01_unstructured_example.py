@@ -1,4 +1,9 @@
+import os
+# hugging face镜像设置，如果国内环境无法使用启用该设置
+os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
 from unstructured.partition.auto import partition
+# from unstructured.partition.pdf import partition_pdf as partition
+# from unstructured.partition.pdf import partition_pdf_or_image as partition
 
 # PDF文件路径
 pdf_path = "../../data/C2/pdf/rag.pdf"
@@ -6,6 +11,7 @@ pdf_path = "../../data/C2/pdf/rag.pdf"
 # 使用Unstructured加载并解析PDF文档
 elements = partition(
     filename=pdf_path,
+    strategy="hi_res",
     content_type="application/pdf"
 )
 

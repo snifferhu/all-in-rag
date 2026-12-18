@@ -1,5 +1,5 @@
 import os
-# os.environ['HF_ENDPOINT']='https://hf-mirror.com'
+os.environ['HF_ENDPOINT']='https://hf-mirror.com'
 from dotenv import load_dotenv
 from llama_index.core import VectorStoreIndex, SimpleDirectoryReader, Settings 
 from llama_index.llms.openai_like import OpenAILike
@@ -8,10 +8,27 @@ from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 load_dotenv()
 
 # 使用 AIHubmix
+# Settings.llm = OpenAILike(
+#     model="qwen3.6-plus-preview-free",
+#     # model="qwen2.5:3b",
+#     # api_key=os.getenv("DEEPSEEK_API_KEY"),
+#     # api_key="AAAAC3NzaC1lZDI1NTE5AAAAIMY686nwWrBoWXsVyAaacoI8qJ+hfmqxoe7xzlpZi39b",
+#     api_key="sk-ydbpEFWEJ1Eg3o3Z0647AfA96c8c488aAeA7E53a528d6cB0",
+#     base_url="https://aihubmix.com/v1",
+#     # base_url="http://127.0.0.1:11434/v1",
+#     is_chat_model=True
+# )
+
 Settings.llm = OpenAILike(
-    model="glm-4.7-flash-free",
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    api_base="https://aihubmix.com/v1",
+    # model="glm-4.7-flash-free",
+    model="qwen2.5:3b",
+    temperature=0.7,
+    # max_tokens=4096,
+    # api_key=os.getenv("DEEPSEEK_API_KEY"),
+    api_key="AAAAC3NzaC1lZDI1NTE5AAAAIMY686nwWrBoWXsVyAaacoI8qJ+hfmqxoe7xzlpZi39b",
+    # api_key="ollama",
+    # base_url="https://aihubmix.com/v1"
+    base_url="http://127.0.0.1:11434/v1",
     is_chat_model=True
 )
 

@@ -1,5 +1,14 @@
 # All-in-RAG | 大模型应用开发实战一：RAG技术全栈指南
 
+```mermaid
+graph LR
+A[方形] -->B(圆角)
+    B --> C{条件a}
+    C -->|a=1| D[结果1]
+    C -->|a=2| E[结果2]
+    F[横向流程图]
+```
+
 <div align='center'>
   <img src="./docs/logo.svg" alt="All-in-RAG Logo" width="70%">
 </div>

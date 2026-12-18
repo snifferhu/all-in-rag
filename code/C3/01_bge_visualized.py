@@ -1,3 +1,6 @@
+import os
+# hugging face镜像设置，如果国内环境无法使用启用该设置
+os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
 import torch
 from visual_bge.visual_bge.modeling import Visualized_BGE
 

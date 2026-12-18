@@ -1,6 +1,6 @@
 import os
 # hugging face镜像设置，如果国内环境无法使用启用该设置
-# os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
+os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
 from dotenv import load_dotenv
 from langchain_community.document_loaders import UnstructuredMarkdownLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -24,7 +24,7 @@ chunks = text_splitter.split_documents(docs)
 # 中文嵌入模型
 embeddings = HuggingFaceEmbeddings(
     model_name="BAAI/bge-small-zh-v1.5",
-    model_kwargs={'device': 'cpu'},
+    model_kwargs={'device': 'cuda'},
     encode_kwargs={'normalize_embeddings': True}
 )
   
@@ -49,11 +49,14 @@ prompt = ChatPromptTemplate.from_template("""请根据下面提供的上下文�
 
 # 使用 AIHubmix
 llm = ChatOpenAI(
-    model="glm-4.7-flash-free",
+    # model="glm-4.7-flash-free",
+    model="qwen2.5:3b",
     temperature=0.7,
     max_tokens=4096,
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    base_url="https://aihubmix.com/v1"
+    # api_key=os.getenv("DEEPSEEK_API_KEY"),
+    api_key="AAAAC3NzaC1lZDI1NTE5AAAAIMY686nwWrBoWXsVyAaacoI8qJ+hfmqxoe7xzlpZi39b",
+    # base_url="https://aihubmix.com/v1"
+    base_url="http://127.0.0.1:11434/v1"
 )
 
 # llm = ChatOpenAI(
@@ -65,7 +68,7 @@ llm = ChatOpenAI(
 # )
 
 # 用户查询
-question = "文中举了哪些例子？"
+question = "关于餐馆的例子？"
 
 # 在向量存储中查询相关文档
 retrieved_docs = vectorstore.similarity_search(question, k=3)
